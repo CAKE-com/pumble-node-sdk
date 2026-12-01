@@ -132,6 +132,15 @@ A message can contain up to 20 files, and each file size must not exceed 512MB.
 |:----------|:----------------|:--------------------|
 | fetchFile | `messages:read` | Fetch a file by URL |
 
+## Uploads
+
+`client.v1.uploads`
+| method     | scopes        | description                    |
+|:-----------|:--------------|:-------------------------------|
+| uploadFile | `files:write` | Upload a file and get its info |
+
+`uploadFile` takes the same input as [File Upload](#file-upload).
+
 ## Scopes
 
 The list of all available scopes:

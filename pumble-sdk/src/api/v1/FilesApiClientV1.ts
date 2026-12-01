@@ -2,12 +2,14 @@ import { AxiosInstance } from "axios";
 import { BaseApiClient } from "../BaseApiClient";
 import { V1 } from "./types";
 import { FileuploadApiClientV1 } from "./FileuploadApiClientV1";
+import { UploadsClientInternalV1 } from "./UploadsClientInternalV1";
 var fs = require('fs');
 var path = require('path'); 
 var mime = require('mime-types')
 
 export class FilesApiClientV1 extends BaseApiClient {
     fileuploadApiClient: FileuploadApiClientV1;
+    private uploadsClientInternal: UploadsClientInternalV1;
     public constructor(
         protected axiosInstance: AxiosInstance,
         protected fileuploadAxiosInstance: AxiosInstance,
@@ -16,12 +18,8 @@ export class FilesApiClientV1 extends BaseApiClient {
     ) {
         super(axiosInstance, workspaceId, workspaceUserId);
         this.fileuploadApiClient = new FileuploadApiClientV1(fileuploadAxiosInstance, workspaceId, workspaceUserId);
-    }   
-
-    private urls = {
-        getRequestFileUploadToken: () => `/v1/files/upload/token`,
-        completeFileUpload: () => `/v1/files/upload/complete`,
-    };
+        this.uploadsClientInternal = new UploadsClientInternalV1(axiosInstance, workspaceId, workspaceUserId);
+    }
 
     public async uploadFile(input: Buffer|Blob|String, options?: V1.FileUploadOptions): Promise<V1.File|null> {
         var processedInput = await this.processInput(input, options);
@@ -29,14 +27,14 @@ export class FilesApiClientV1 extends BaseApiClient {
             return null;
         }
 
-        const uploadToken = await this.getUploadToken(processedInput.name, processedInput.length);
+        const uploadToken = await this.uploadsClientInternal.getUploadToken(processedInput.name, processedInput.length);
 
         const uploadedFile = await this.fileuploadApiClient.uploadFile(processedInput.blob, processedInput.name, uploadToken);
         if (!uploadedFile) {
             return null;
         }
         
-        return await this.completeFileUpload(uploadedFile);
+        return await this.uploadsClientInternal.completeFileUpload(uploadedFile);
     }
 
     private async processInput(input: Buffer|Blob|String, options?: V1.FileUploadOptions): Promise<V1.ProccessedFile|null> {
@@ -83,24 +81,5 @@ export class FilesApiClientV1 extends BaseApiClient {
             console.log(`Error while reading ${filePath}. Err: ${e}.`);
             return null;
         }
-    }
-
-    private async getUploadToken(fileName: string, fileSize: number): Promise<V1.FileUploadToken> {
-        const getUploadTokenUrl = this.urls.getRequestFileUploadToken();
-
-        return await this.request<V1.FileUploadToken>({ 
-            method: 'POST', 
-            url: getUploadTokenUrl,
-            data: {
-                filename: fileName,
-                length: fileSize
-            }
-        });
-    }
-
-    private async completeFileUpload(uploadedFile: V1.CompleteFileUpload): Promise<V1.File> {
-        const completeFileUploadUrl = this.urls.completeFileUpload();
-
-        return await this.request<V1.File>({ method: 'POST', url: completeFileUploadUrl, data: uploadedFile});
     }
 }

@@ -77,6 +77,10 @@ export class MessagesApiClientV1 extends BaseApiClient {
             return { text: payload };
         }
         const fileIds = await this.processFiles(payload.files);
+        // Files that were already uploaded
+        if (payload.fileIds) {
+            fileIds.push(...payload.fileIds);
+        }
         return {
             text: payload.text,
             blocks: payload.blocks,
