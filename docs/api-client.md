@@ -78,6 +78,8 @@ interface FileUploadOptions {
 
 A message can contain up to 20 files, and each file size must not exceed 512MB.
 
+To send files that were already uploaded (for example with [`uploadFile`](#uploads)), pass their IDs in `fileIds`.
+
 ## Channels
 
 `client.v1.channels`
