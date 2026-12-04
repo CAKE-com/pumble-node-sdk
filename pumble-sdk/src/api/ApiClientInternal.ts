@@ -2,11 +2,13 @@ import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
 import { OAuth2Client } from '../auth';
 import { PUMBLE_API_URL, PUMBLE_HEADERS } from '../constants';
 import { InteractionsClientInternalV1 } from "./v1/InteractionsClientInternalV1";
+import { UploadsClientInternalV1 } from "./v1/UploadsClientInternalV1";
 
 export class ApiClientInternal {
     private readonly axiosInstance: AxiosInstance;
     public readonly v1: {
         interactions: InteractionsClientInternalV1;
+        uploads: UploadsClientInternalV1;
     };
 
     public constructor(
@@ -28,6 +30,7 @@ export class ApiClientInternal {
         });
         this.v1 = {
             interactions: new InteractionsClientInternalV1(this.axiosInstance, this.workspaceId, this.workspaceUserId),
+            uploads: new UploadsClientInternalV1(this.axiosInstance, this.workspaceId, this.workspaceUserId),
         };
     }
 

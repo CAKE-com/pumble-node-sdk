@@ -78,6 +78,8 @@ interface FileUploadOptions {
 
 A message can contain up to 20 files, and each file size must not exceed 512MB.
 
+To send files that were already uploaded (for example with [`uploadFile`](#uploads)), pass their IDs in `fileIds`.
+
 ## Channels
 
 `client.v1.channels`
@@ -131,6 +133,15 @@ A message can contain up to 20 files, and each file size must not exceed 512MB.
 | method    | scopes          | description         |
 |:----------|:----------------|:--------------------|
 | fetchFile | `messages:read` | Fetch a file by URL |
+
+## Uploads
+
+`client.v1.uploads`
+| method     | scopes        | description                    |
+|:-----------|:--------------|:-------------------------------|
+| uploadFile | `files:write` | Upload a file and get its info |
+
+`uploadFile` takes the same input as [File Upload](#file-upload).
 
 ## Scopes
 
