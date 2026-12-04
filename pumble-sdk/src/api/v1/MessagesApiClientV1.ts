@@ -5,7 +5,7 @@ import { FilesApiClientV1 } from './FilesApiClientV1';
 import { AxiosInstance } from 'axios';
 
 export class MessagesApiClientV1 extends BaseApiClient {
-    fileApiClientV1: FilesApiClientV1;
+    private fileApiClientV1: FilesApiClientV1;
     public constructor(
         protected axiosInstance: AxiosInstance,
         protected fileuploadAxiosInstance: AxiosInstance,

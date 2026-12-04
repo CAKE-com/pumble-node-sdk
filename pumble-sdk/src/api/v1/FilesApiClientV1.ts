@@ -8,7 +8,7 @@ var path = require('path');
 var mime = require('mime-types')
 
 export class FilesApiClientV1 extends BaseApiClient {
-    fileuploadApiClient: FileuploadApiClientV1;
+    private fileuploadApiClient: FileuploadApiClientV1;
     private uploadsClientInternal: UploadsClientInternalV1;
     public constructor(
         protected axiosInstance: AxiosInstance,
