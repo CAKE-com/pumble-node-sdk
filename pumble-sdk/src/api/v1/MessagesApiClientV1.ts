@@ -5,7 +5,7 @@ import { FilesApiClientV1 } from './FilesApiClientV1';
 import { AxiosInstance } from 'axios';
 
 export class MessagesApiClientV1 extends BaseApiClient {
-    fileApiClientV1: FilesApiClientV1;
+    private fileApiClientV1: FilesApiClientV1;
     public constructor(
         protected axiosInstance: AxiosInstance,
         protected fileuploadAxiosInstance: AxiosInstance,
@@ -77,6 +77,10 @@ export class MessagesApiClientV1 extends BaseApiClient {
             return { text: payload };
         }
         const fileIds = await this.processFiles(payload.files);
+        // Files that were already uploaded
+        if (payload.fileIds) {
+            fileIds.push(...payload.fileIds);
+        }
         return {
             text: payload.text,
             blocks: payload.blocks,

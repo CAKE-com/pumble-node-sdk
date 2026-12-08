@@ -8,6 +8,7 @@ import {WorkspaceApiClientV1} from './v1/WorkspaceApiClientV1';
 import {CallsApiClientV1} from './v1/CallsApiClientV1';
 import {AppClientV1} from "./v1/AppClientV1";
 import {FileHostClientV1} from "./v1/FileHostClientV1";
+import {FilesApiClientV1} from "./v1/FilesApiClientV1";
 
 export class ApiClient {
     private axiosInstance: AxiosInstance;
@@ -20,7 +21,8 @@ export class ApiClient {
         workspace: WorkspaceApiClientV1;
         calls: CallsApiClientV1;
         app: AppClientV1;
-        files: FileHostClientV1
+        files: FileHostClientV1;
+        uploads: FilesApiClientV1
     };
 
     public constructor(
@@ -60,7 +62,8 @@ export class ApiClient {
             workspace: new WorkspaceApiClientV1(this.axiosInstance, this.workspaceId, this.workspaceUserId),
             calls: new CallsApiClientV1(this.axiosInstance, this.workspaceId, this.workspaceUserId),
             app: new AppClientV1(this.axiosInstance, this.workspaceId, this.workspaceUserId),
-            files: new FileHostClientV1(this.fileHostAxiosInstance, this.workspaceId, this.workspaceUserId)
+            files: new FileHostClientV1(this.fileHostAxiosInstance, this.workspaceId, this.workspaceUserId),
+            uploads: new FilesApiClientV1(this.axiosInstance, this.fileuploadAxiosInstance, this.workspaceId, this.workspaceUserId)
         };
     }
 

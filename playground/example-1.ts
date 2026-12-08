@@ -394,6 +394,48 @@ const app: App = {
                 });
             }
         },
+        {
+            command: '/slash_12',
+            handler: async (ctx) => {
+                await ctx.ack();
+                const client = await ctx.getUserClient();
+                if (client) {
+                    try {
+                        const filePath = "./fileupload/example.jpg";
+                        const fileIds: string[] = [];
+
+                        // Upload by path, name and mimeType come from the file
+                        const fileFromPath = await client.v1.uploads.uploadFile(filePath);
+                        if (fileFromPath) {
+                            fileIds.push(fileFromPath.id);
+                        }
+
+                        // Upload by buffer, name and mimeType must be passed
+                        const fileBuffer = fs.readFileSync(filePath);
+                        const mimeType = mime.lookup(filePath);
+                        const name = path.parse(filePath).base;
+                        const fileFromBuffer = await client.v1.uploads.uploadFile(fileBuffer, {name: name, mimeType: mimeType});
+                        if (fileFromBuffer) {
+                            fileIds.push(fileFromBuffer.id);
+                        }
+
+                        // Upload by blob, name and mimeType must be passed
+                        const blob = new Blob([fileBuffer], {type: mimeType});
+                        const fileFromBlob = await client.v1.uploads.uploadFile(blob, {name: name, mimeType: mimeType});
+                        if (fileFromBlob) {
+                            fileIds.push(fileFromBlob.id);
+                        }
+
+                        await client.v1.messages.postMessageToChannel(ctx.payload.channelId, {
+                            text: "Files by fileIds",
+                            fileIds: fileIds
+                        })
+                    } catch(e) {
+                        console.log(e)
+                    }
+                }
+            }
+        },
     ],
     globalShortcuts: [
         {
